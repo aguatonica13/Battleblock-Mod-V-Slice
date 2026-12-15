@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "name": "Cat Guard",
+  "renderType": "animateatlas",
+  "assetPath": "shared:characters/catguard",
+  "startingAnimation": "idle",
+  "offsets": [
+    0,
+    0
+  ],
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "IDLE"
+    }
+  ]
+}

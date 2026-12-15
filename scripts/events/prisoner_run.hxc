@@ -1,0 +1,84 @@
+// Remember to import each class you want to reference in your script!
+import funkin.play.event.SongEvent;
+import funkin.play.event.ScriptedSongEvent;
+import flixel.FlxG;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.graphics.shaders.AdjustColorShader;
+import funkin.play.character.CharacterType;
+import funkin.play.character.CharacterDataParser;
+import flixel.tweens.FlxTween;
+import funkin.audio.FunkinSound;
+import funkin.graphics.FunkinSprite;
+import funkin.util.Constants;
+import flixel.tweens.FlxEase;
+import funkin.util.TouchUtil;
+import funkin.graphics.shaders.DropShadowShader;
+import flixel.util.FlxTimer;
+import flixel.FlxCamera;
+import flixel.math.FlxRandom;
+// Choose a name for your scripted class that will be unique, and make sure to specifically extend the ScriptedSongEvent class.
+class PrisonerRunSongEvent extends ScriptedSongEvent {
+    public function new() {
+        // The constructor gets called once, when the game loads.
+        // The constructor takes one parameter, which is the event ID for your custom event.
+        super('PrisonerRun');
+    }
+
+    // Add override functions here!
+    public override function getTitle():String
+{
+    return 'Prisoner Run';
+}
+    public override function handleEvent(data:SongEventData) {
+        var goingRight = FlxG.random.bool();
+        var prisoner = FunkinSprite.createTextureAtlas(0, 0, "stages/bbt/prisoners", "shared");
+        var choices = ["square", "triangle", "star", "circle", "cylinder"];
+        var choice = choices[FlxG.random.int(0, choices.length - 1)];
+
+        prisoner.visible = false;
+        
+        prisoner.scrollFactor.set(1, 1);
+        prisoner.anim.addByFrameLabel("square_run", "Square Run", 24, true);
+        prisoner.anim.addByFrameLabel("triangle_run", "Triangle Run", 24, true);
+        prisoner.anim.addByFrameLabel("star_run", "Star Run", 24, true);
+        prisoner.anim.addByFrameLabel("circle_run", "Circle Run", 24, true);
+        prisoner.anim.addByFrameLabel("cylinder_run", "Cylinder Run", 24, true);
+
+        prisoner.animation.play(choice + "_run");
+        var rim = new DropShadowShader();
+        //rim.setAdjustColor(-7, 18, -23, 15);
+        rim.color = 0xFFDFEF3C;
+        rim.angle = 90;
+        prisoner.shader = rim;
+        rim.attachedSprite = prisoner;
+
+
+
+        if (goingRight) {
+            prisoner.x = -1200;
+            prisoner.y = 520;
+            prisoner.scale.set(1, 1);
+            prisoner.visible = true;
+            PlayState.instance.currentStage.add(prisoner);
+            prisoner.zIndex = 100;
+            PlayState.instance.currentStage.refresh();
+            FlxTween.tween(prisoner, {x: 5000}, FlxG.random.float(3.7, 6), {ease: FlxEase.linear, onComplete: function(twn:FlxTween) {
+                PlayState.instance.currentStage.remove(prisoner);
+                prisoner.kill();
+            }});
+        } else {
+            prisoner.x = 5000;
+            prisoner.y = 520;
+            prisoner.scale.set(-1, 1);
+            prisoner.visible = true;
+            PlayState.instance.currentStage.add(prisoner);
+            prisoner.zIndex = 100;
+            PlayState.instance.currentStage.refresh();
+            FlxTween.tween(prisoner, {x: -1200}, FlxG.random.float(3.7, 6), {ease: FlxEase.linear, onComplete: function(twn:FlxTween) {
+                PlayState.instance.currentStage.remove(prisoner);
+                prisoner.kill();
+            }});
+        }
+    }
+}

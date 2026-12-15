@@ -1,0 +1,44 @@
+{
+ "version": "2.2.8",
+ "songName": "Block",
+ "artist": "maiandraw",
+ "charter": "yabo",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "easy",
+   "normal",
+   "hard"
+  ],
+  "characters": {
+   "player": "bf",
+   "girlfriend": "gf-bbt",
+   "opponent": "hatty",
+   "opponentVocals": [
+    "hatty"
+   ],
+   "playerVocals": [
+    "bf"
+   ]
+  },
+  "stage": "bbt",
+  "noteStyle": "funkin",
+  "ratings": {
+   "easy": 4,
+   "normal": 4,
+   "hard": 4
+  },
+  "album": "weekHat",
+  "stickerPack": "default",
+  "previewEnd": 0.221945137157107
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.7",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 120,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

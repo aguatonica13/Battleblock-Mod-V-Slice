@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "name": "Hatty Hattington",
+  "assetPath": "shared:characters/hatty",
+  "renderType": "animateatlas",
+  "flipX": false,
+  "offsets": [
+    -23,
+    1
+  ],
+  "cameraOffsets": [
+    23,
+    28
+  ],
+  "healthIcon": {
+    "id": "hatty"
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down"
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left"
+    },
+    {
+      "name": "hey",
+      "prefix": "Hey"
+    },
+    {
+      "name": "chant",
+      "prefix": "Chant"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+import flixel.FlxG;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.graphics.shaders.AdjustColorShader;
+import funkin.play.character.CharacterType;
+import funkin.play.character.CharacterDataParser;
+import flixel.tweens.FlxTween;
+import funkin.audio.FunkinSound;
+import funkin.graphics.FunkinSprite;
+import funkin.util.Constants;
+import flixel.tweens.FlxEase;
+import funkin.util.TouchUtil;
+import funkin.graphics.shaders.DropShadowShader;
+import flixel.util.FlxTimer;
+import flixel.FlxCamera;
+/* 
+    idk how to code the shader in but it should be 
+    hatty:
+    colorShader = new AdjustColorShader();
+    colorShader.hue = 9;
+    colorShader.saturation = -11;
+    colorShader.contrast = -7;
+    colorShader.brightness = 0;
+    bf:
+    colorShader = new AdjustColorShader();
+    colorShader.hue = 15;
+    colorShader.saturation = -14;
+    colorShader.contrast = -18;
+    colorShader.brightness = -9;
+    cat guard:
+    colorShader = new AdjustColorShader();
+    colorShader.hue = -3;
+    colorShader.saturation = -6;
+    colorShader.contrast = -14;
+    colorShader.brightness = -7;
+    gf is kinda the same really idt you need to touch her
+*/
+
+class BBTStage extends Stage
+{
+    public function new()
+    {
+        super("bbt");
+    }
+
+    var camOverlay;
+
+    var catGuardCharacter;
+    var lamp;
+    var overheadLight;
+    var overlay;
+    var vignette;
+    var gf_shader;
+    var flickering = false;
+    var intro;
+
+
+
+    function buildStage() {
+        super.buildStage();
+
+        //add cat guard
+        addCharacter(CharacterDataParser.fetchCharacter("catguard"), CharacterType.OTHER);
+        catGuardCharacter = getCharacter("catguard");
+        catGuardCharacter.setPosition(2130.55, 100);
+        catGuardCharacter.scrollFactor.set(1, 1);
+        catGuardCharacter.zIndex = 250;
+
+        intro = FunkinSprite.createTextureAtlas(-1750, -850, "stages/bbt/intro", "shared");
+        intro.scrollFactor.set(0, 0);
+        intro.zIndex = 99999;
+
+        lamp = getNamedProp("lamp");
+        overlay = getNamedProp("overlay");
+        vignette = getNamedProp("vignette");
+        overheadLight = getNamedProp("light");
+
+        overlay.blend = 0; // 0 is add 9 is multiply
+        vignette.blend = 9;
+        overheadLight.blend = 0;
+        callFlicker();
+
+    }
+
+    override function onCountdownStart(event) {
+        super.onCountdownStart(event);
+        if (camOverlay != null) {
+        FlxG.cameras.remove(camOverlay);
+        camOverlay.destroy();
+        camOverlay = null;
+        }
+
+
+        if (intro != null) {
+            camOverlay = new FlxCamera(); // yeah I have to make my own camera for this shit so it can go over the hud, gay
+            camOverlay.bgColor = 0x00000000;
+            FlxG.cameras.add(camOverlay, false);
+
+            PlayState.instance.add(intro);
+            intro.cameras = [camOverlay];
+            intro.visible = true;
+            intro.anim.play("FULL", true);
+            PlayState.instance.refresh();
+        }
+    }
+
+
+
+
+    override function onUpdate(event) {
+        super.onUpdate(event);
+        if (intro == null) return;
+
+        if (intro != null) {
+            if (intro.anim.finished){
+                intro.visible = false;
+            }
+        }
+    }
+
+    function lampState(state:Bool) {
+        if (state) {
+            if (lamp == null) return;
+            lamp.playAnimation("on", true);
+            var gf = PlayState.instance.currentStage.getGirlfriend();
+            if (gf != null) {
+                gf.shader = gf_shader;
+            }
+        } else {
+            if (lamp == null) return;
+            lamp.playAnimation("off", true);
+
+            var s = new AdjustColorShader();
+            s.brightness = 4;
+            s.hue = 41;
+            s.contrast = -16;
+            s.saturation = -16;
+            var gf = PlayState.instance.currentStage.getGirlfriend();
+            if (gf != null) {
+                gf.shader = s;
+            }
+        }
+    }
+
+    function flicker() {
+        if (lamp == null) return;
+        if (flickering) return;
+        var flicker_time = 0.07;
+        flickering = true;
+        lampState(false);
+        new FlxTimer().start(flicker_time, (_) -> lampState(true));
+        new FlxTimer().start(flicker_time * 2, (_) -> lampState(false));
+        new FlxTimer().start(flicker_time * 3, (_) -> lampState(true));
+        new FlxTimer().start(flicker_time * 4, (_) -> lampState(false));
+        new FlxTimer().start(flicker_time * 5, (_) -> {
+            lampState(true);
+            flickering = false;
+            callFlicker(); 
+        });
+    }
+
+    function callFlicker() {
+        if (lamp == null || flickering) return;
+        var delay_time:Float = FlxG.random.float(10, 30);
+        new FlxTimer().start(delay_time, (_) -> flicker());
+    }
+
+
+
+
+    override function addCharacter(c:BaseCharacter, t:CharacterType):Void {
+        super.addCharacter(c,t);
+        if (t == CharacterType.OTHER) return;
+        var s = new DropShadowShader();
+
+        if (t == CharacterType.BF) {
+            s.setAdjustColor(20, 10, -10, 2);
+            s.color = 0xFFDFEF3C;
+            s.angle = 120;
+            s.attachedSprite = c;
+        } else if (t == CharacterType.DAD) {
+            s.setAdjustColor(12, 9, 4, 14);
+            s.color = 0xFFDFEF3C;
+            s.angle = 70;
+            s.attachedSprite = c;
+        } else if (t == CharacterType.GF) {
+
+            var rim = new DropShadowShader();
+            rim.setAdjustColor(-7, 18, -23, 15);
+            rim.color = 0xFFDFEF3C;
+            rim.angle = 90;
+            c.shader = rim;
+            rim.attachedSprite = c;
+
+            gf_shader = rim;
+            return;
+
+        }
+        c.shader = s;
+
+        /* yeah I took this from fnaf mod what about it
+        s.brightness = t == CharacterType.GF ? -10 : -8;
+        s.hue = t == CharacterType.GF ? -7 : -6;
+        s.contrast = -20;
+        s.saturation = t == CharacterType.GF ? -35 : -33;
+        c.shader = s;
+        */
+  }
+override function onPause(event:PauseScriptEvent)
+  {
+    super.onPause(event);
+    FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = false);
+    if (camOverlay != null) {
+        camOverlay.alpha = 0.3;
+    }
+  }
+
+  override function onResume(e)
+  {
+    super.onResume(e);
+    FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = true);
+    if (camOverlay != null) {
+        camOverlay.alpha = 1;
+    }
+  }
+
+  override function onDestroy() {
+    super.onDestroy();
+    if (camOverlay != null) {
+        FlxG.cameras.remove(camOverlay);
+        camOverlay.destroy();
+        camOverlay = null;
+    }
+  }
+}

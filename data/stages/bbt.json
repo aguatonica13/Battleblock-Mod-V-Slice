@@ -1,0 +1,157 @@
+{
+  "version": "1.0.1",
+  "name": "Trading Room",
+  "cameraZoom": 0.5,
+  "props": [
+    {
+      "zIndex": 10,
+      "position": [
+        -1363.5,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "name": "backwalls",
+      "assetPath": "stages/bbt/backwalls",
+      "scroll": [
+        0.95,
+        1
+      ]
+    },
+    {
+      "zIndex": 20,
+      "position": [
+        -2002.05,
+        -872.25
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "name": "main",
+      "assetPath": "stages/bbt/main",
+      "scroll": [
+        1,
+        1
+      ]
+    },
+    {
+      "zIndex": 16,
+      "position": [
+        619.8,
+        -31.2
+      ],
+      "scale": [
+        0.9,
+        0.9
+      ],
+      "name": "lamp",
+      "assetPath": "stages/bbt/lamp",
+      "scroll": [
+        1,
+        1
+      ],
+      "animations": [
+        {
+          "name": "on",
+          "prefix": "lamp0000",
+          "looped": false
+        },
+        {
+          "name": "off",
+          "prefix": "lamp0001",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "on"
+    },
+    {
+      "zIndex": 1000,
+      "position": [
+        -1002.05,
+        -872.25
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "name": "light",
+      "assetPath": "stages/bbt/overheadlightAdd",
+      "scroll": [
+        1,
+        1
+      ]
+    },
+    {
+      "zIndex": 1002,
+      "position": [
+        -1502.05,
+        -872.25
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "name": "overlay",
+      "assetPath": "stages/bbt/overlayAdd",
+      "scroll": [
+        1,
+        1
+      ]
+    },
+    {
+      "zIndex": 1001,
+      "position": [
+        -1502.05,
+        -872.25
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "name": "vignette",
+      "assetPath": "stages/bbt/vignetteMultiply",
+      "scroll": [
+        1,
+        1
+      ]
+    }
+  ],
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "position": [
+        1430.55,
+        1023.2
+      ],
+      "cameraOffsets": [
+        -100,
+        -100
+      ]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [
+        445.65,
+        1013.2
+      ],
+      "cameraOffsets": [
+        150,
+        -100
+      ]
+    },
+    "gf": {
+      "zIndex": 15,
+      "cameraOffsets": [
+        0,
+        0
+      ],
+      "position": [
+        977.05,
+        880
+      ]
+    }
+  }
+}

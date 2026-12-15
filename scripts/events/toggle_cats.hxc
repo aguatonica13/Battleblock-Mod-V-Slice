@@ -1,0 +1,158 @@
+// Remember to import each class you want to reference in your script!
+import funkin.play.event.SongEvent;
+import funkin.play.event.ScriptedSongEvent;
+import flixel.FlxG;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.graphics.shaders.AdjustColorShader;
+import funkin.play.character.CharacterType;
+import funkin.play.character.CharacterDataParser;
+import flixel.tweens.FlxTween;
+import funkin.audio.FunkinSound;
+import funkin.graphics.FunkinSprite;
+import funkin.util.Constants;
+import flixel.tweens.FlxEase;
+import funkin.util.TouchUtil;
+import funkin.graphics.shaders.DropShadowShader;
+import flixel.util.FlxTimer;
+import flixel.FlxCamera;
+import flixel.math.FlxRandom;
+import funkin.Conductor;
+// Choose a name for your scripted class that will be unique, and make sure to specifically extend the ScriptedSongEvent class.
+class ToggleCatsSongEvent extends ScriptedSongEvent {
+    public function new() {
+        // The constructor gets called once, when the game loads.
+        // The constructor takes one parameter, which is the event ID for your custom event.
+        super('ToggleCats');
+    }
+
+    var active = false;
+    var up = true;
+    var cats;
+    var camOverlay;
+    var x = -1050;
+    var y = 200;
+    var bop = false;
+
+    // Add override functions here!
+    public override function getTitle():String
+{
+    return 'Toggle Cats';
+}
+
+    public override function onCountdownStart(event) {
+        super.onCountdownStart(event);
+        active = false;
+        bop = false;
+        up = true;
+        cats = null;
+        if (camOverlay != null) {
+            FlxG.cameras.remove(camOverlay);
+            camOverlay.destroy();
+            camOverlay = null;
+        }
+
+        camOverlay = new FlxCamera(); // its everyones favorite camera once again
+        camOverlay.bgColor = 0x00000000; // yeah Im copy pasting my own code leave me alone
+        FlxG.cameras.add(camOverlay, false);
+
+        cats = FunkinSprite.createSparrow(x, y, "stages/bbt/crowd");
+        cats.animation.addByPrefix("down", "cat cheer down", 24, true);
+        cats.animation.addByPrefix("up", "cat cheer up", 24, true);
+
+        //cats.addOffset("down", 0, 100);
+
+        cats.scrollFactor.set(0,0);
+        cats.scale.set(0.45,0.45);
+        cats.zIndex = 9999;
+        PlayState.instance.currentStage.add(cats);
+        cats.cameras = [camOverlay];
+        cats.visible = false;
+        PlayState.instance.currentStage.refresh();
+    }
+
+    public override function handleEvent(data:SongEventData) {
+        active = !active;
+        //cats.visible = active;
+
+        if (active) {
+            cats.visible = true;
+            cats.y = y+300;
+            FlxTween.cancelTweensOf(cats);
+
+            up = true;
+
+            cats.animation.play("up", true);
+            cats.offset.set(0,0);
+
+            FlxTween.tween(cats, {y :y}, Conductor.instance.beatLengthMs/1000, {ease: FlxEase.quadOut, onComplete: function(twn:FlxTween) {
+                bop = true;
+            }});
+        } else {
+            bop = false;
+            FlxTween.cancelTweensOf(cats);
+
+            up = false;
+            cats.animation.play("down", true);
+            cats.offset.set(0, -50);
+
+            FlxTween.tween(cats, {y :y+300}, Conductor.instance.beatLengthMs/1000, {ease: FlxEase.quadOut, onComplete: function(twn:FlxTween) {
+                cats.visible = active;
+            }});
+        }
+    }
+
+    public override function onBeatHit(event) {
+        super.onBeatHit(event);
+        if (cats == null || !bop) return;
+        up = !up;
+        FlxTween.cancelTweensOf(cats);
+
+        if (up) {
+            cats.animation.play("up", true);
+            cats.offset.set(0,0);
+        } else {
+            cats.animation.play("down", true);
+            cats.offset.set(0, -50);
+        }
+
+        cats.y = y + 20;
+        FlxTween.tween(cats, {y :y}, Conductor.instance.beatLengthMs/1000, {ease: FlxEase.quadOut});
+
+    }
+
+override function onPause(event:PauseScriptEvent)
+  {
+    super.onPause(event);
+    FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = false);
+    if (camOverlay != null) {
+        camOverlay.alpha = 0.3;
+    }
+  }
+
+override function onResume(e)
+  {
+    super.onResume(e);
+    FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = true);
+    if (camOverlay != null) {
+        camOverlay.alpha = 1;
+    }
+  }
+
+    public override function onDestroy() {
+    super.onDestroy();
+    active = false;
+    bop = false;
+    if (cats != null) {
+        FlxTween.cancelTweensOf(cats);
+        cats = null;
+    }
+
+
+    if (camOverlay != null) {
+        FlxG.cameras.remove(camOverlay);
+        camOverlay.destroy();
+        camOverlay = null;
+    }
+  }
+}

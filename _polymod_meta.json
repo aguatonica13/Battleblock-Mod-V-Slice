@@ -1,0 +1,34 @@
+{
+    "title": "Battleblock Mod",
+    "description": "Love Hatty!",
+    "contributors": [
+        {
+            "name": "BeansReal1",
+            "role": "Director, Programmer, Camera Event Placer"
+        },
+        {
+            "name": "Yabo",
+            "role": "Director, Artist, Animator"
+        },
+        {
+            "name": "Vamazotz",
+            "role": "Artist"
+        },
+        {
+            "name": "Sodalite_1",
+            "role": "Composer"
+        },
+        {
+            "name": "Maiandraw",
+            "role": "Composer"
+        },
+        {
+            "name": "Periodical",
+            "role": "Composer"
+        }
+    ],
+    "author": "BeansReal1",
+    "api_version": "0.8.4",
+    "mod_version": "1.1.1",
+    "license": "CC BY 4.0,MIT"
+}

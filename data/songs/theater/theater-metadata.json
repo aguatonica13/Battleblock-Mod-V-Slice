@@ -1,0 +1,44 @@
+{
+ "version": "2.2.8",
+ "songName": "Theater",
+ "artist": "Periodical",
+ "charter": "yabo",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "easy",
+   "normal",
+   "hard"
+  ],
+  "characters": {
+   "player": "bf",
+   "girlfriend": "gf-bbt",
+   "opponent": "hatty",
+   "opponentVocals": [
+    "hatty"
+   ],
+   "playerVocals": [
+    "bf"
+   ]
+  },
+  "stage": "bbt",
+  "noteStyle": "funkin",
+  "ratings": {
+   "easy": 3,
+   "normal": 4,
+   "hard": 5
+  },
+  "album": "weekHat",
+  "stickerPack": "default",
+  "previewEnd": 0.225662697133553
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.7",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 110,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

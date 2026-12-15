@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="crowd.png">
+	<!-- Created with Adobe Animate version 21.0.6.41649 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="cat cheer down0000" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0001" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0002" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0003" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0004" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0005" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0006" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0007" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0008" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0009" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0010" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0011" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer down0012" x="10" y="10" width="3582" height="738"/>
+	<SubTexture name="cat cheer up0000" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0001" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0002" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0003" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0004" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0005" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0006" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0007" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0008" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0009" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0010" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0011" x="10" y="758" width="3611" height="914"/>
+	<SubTexture name="cat cheer up0012" x="10" y="758" width="3611" height="914"/>
+</TextureAtlas>

@@ -1,0 +1,27 @@
+import funkin.play.character.AnimateAtlasCharacter;
+import funkin.play.character.SparrowCharacter;
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.graphics.shaders.AdjustColorShader;
+
+using StringTools;
+
+class CatguardCharacter extends AnimateAtlasCharacter
+{
+    public function new()
+    {
+        super("catguard");
+    }
+
+    override public function onCreate()
+    {
+        super.onCreate();
+    	var adjustColor = new AdjustColorShader();
+		adjustColor.brightness = -7;
+		adjustColor.contrast = -14;
+		adjustColor.saturation = -6;
+		adjustColor.hue = -3;
+		this.shader = adjustColor;
+    }
+}

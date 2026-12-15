@@ -1,0 +1,15 @@
+﻿{"ATLAS": {"SPRITES":[ 
+{"SPRITE" : {"name": "0000","x":2,"y":984,"w":961,"h":560,"rotated": false}},
+{"SPRITE" : {"name": "0001","x":717,"y":2,"w":362,"h":259,"rotated": false}},
+{"SPRITE" : {"name": "0002","x":717,"y":263,"w":161,"h":217,"rotated": false}},
+{"SPRITE" : {"name": "0003","x":2,"y":2,"w":713,"h":980,"rotated": false}}
+]},
+"meta": {
+"app": "Adobe Animate",
+"version": "21.0.6.41649",
+"image": "spritemap1.png",
+"format": "RGBA8888",
+"size": {"w":1081,"h":1546},
+"resolution": "1"
+}
+}

@@ -1,0 +1,108 @@
+import funkin.play.song.Song;
+import funkin.play.CountdownStep;
+import flixel.FlxG;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.graphics.shaders.AdjustColorShader;
+import funkin.play.character.CharacterType;
+import funkin.play.character.CharacterDataParser;
+import flixel.tweens.FlxTween;
+import funkin.audio.FunkinSound;
+import funkin.graphics.FunkinSprite;
+import funkin.util.Constants;
+import flixel.tweens.FlxEase;
+import funkin.util.TouchUtil;
+import funkin.graphics.shaders.DropShadowShader;
+import flixel.util.FlxTimer;
+import flixel.FlxCamera;
+
+class BlockSong extends Song
+{   
+    var camOverlay;
+    var sign;
+    public function new()
+    {
+        super("block");
+    }
+
+    public override function onCountdownStart(event) {
+        super.onCountdownStart(event);
+
+        sign = null;
+        if (camOverlay != null) {
+            FlxG.cameras.remove(camOverlay);
+            camOverlay.destroy();
+            camOverlay = null;
+        }
+
+        PlayState.instance.camHUD.visible = false;
+        PlayState.instance.camHUD.alpha = 0;
+    }
+
+    public override function onCountdownEnd(event:CountdownScriptEvent):Void
+    {
+        super.onCountdownEnd(event);
+        sign = FunkinSprite.createTextureAtlas(-150, -850, "stages/bbt/signs", "shared");
+        sign.scrollFactor.set(0, 0);
+        sign.zIndex = 9999;
+        sign.scale.set(0.7,0.7);
+
+        sign.anim.addByFrameLabel("scene1", "Scene 1", 24, false);
+        sign.anim.addByFrameLabel("scene2", "Scene 2", 24, false);
+        sign.anim.addByFrameLabel("scene3", "Scene 3", 24, false);
+
+
+        camOverlay = new FlxCamera(); // its everyones favorite camera once again
+        camOverlay.bgColor = 0x00000000; // yeah Im copy pasting my own code leave me alone
+        FlxG.cameras.add(camOverlay, false);
+
+        PlayState.instance.currentStage.add(sign);
+        sign.cameras = [camOverlay];
+        sign.anim.play("scene2", true);
+        PlayState.instance.currentStage.refresh();
+    }
+       
+
+    public override function onUpdate(event) {
+        super.onUpdate(event);
+        if (sign == null) return;
+
+        if (sign != null) {
+            if (sign.anim.finished && sign.visible) {
+                sign.visible = false;
+
+                PlayState.instance.camHUD.visible = true;
+                FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 0.5, {ease: FlxEase.quadOut});
+            }
+        }
+    }
+
+    override function onPause(event:PauseScriptEvent)
+    {
+        super.onPause(event);
+        FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = false);
+        if (camOverlay != null) {
+            camOverlay.alpha = 0.3;
+        }
+    }
+
+    override function onResume(e)
+    {
+        super.onResume(e);
+        FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = true);
+        if (camOverlay != null) {
+            camOverlay.alpha = 1;
+        }
+    }
+
+    public override function onDestroy() {
+    super.onDestroy();
+    if (camOverlay != null) {
+        FlxG.cameras.remove(camOverlay);
+        camOverlay.destroy();
+        camOverlay = null;
+    }
+  }
+
+
+}

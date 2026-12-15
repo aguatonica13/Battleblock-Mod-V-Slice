@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "name": "Week Hat Vol. 1",
+  "artists": [
+    "Sodalite_1",
+    "Maiandraw",
+    "Periodical"
+  ],
+  "albumArtAsset": "freeplay/albumRoll/weekHat",
+  "albumTitleAsset": "freeplay/albumRoll/weekHat-text",
+  "albumTitleOffsets": [
+    -22,
+    -3
+  ],
+  "albumOSTName": "Week Hat Vol. 1"
+}
