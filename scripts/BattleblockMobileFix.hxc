@@ -1,0 +1,111 @@
+import funkin.modding.module.Module;
+import funkin.modding.events.ScriptEvent;
+import funkin.play.PlayState;
+import flixel.FlxG;
+
+/**
+ * Mobile fix for Battleblock Mod.
+ *
+ * The stage script (lamp light, character drop shadows, GF lamp color)
+ * and the Prisoner Run event script use custom shaders. Those shaders can
+ * crash or lag the game on phones.
+ *
+ * On phones this module clears those shaders after every game update,
+ * before the frame is drawn. On PC nothing changes. The touch arrow
+ * shader is not touched.
+ */
+class BattleblockMobileFix extends Module
+{
+	function new()
+	{
+		super('BattleblockMobileFix', 1000);
+	}
+
+	override function onCreate(event:ScriptEvent)
+	{
+		super.onCreate(event);
+		try
+		{
+			FlxG.signals.postUpdate.add(onPostUpdate);
+		}
+		catch (e:Dynamic) {}
+	}
+
+	function onPostUpdate():Void
+	{
+		var mobile:Bool = false;
+		try { mobile = FlxG.onMobile; } catch (e:Dynamic) {}
+		if (!mobile) return;
+
+		try
+		{
+			var state:PlayState = PlayState.instance;
+			if (state == null) return;
+			var stage:Dynamic = state.currentStage;
+			if (stage == null) return;
+			clearShaders(stage);
+		}
+		catch (e:Dynamic) {}
+	}
+
+	function clearShaders(obj:Dynamic):Void
+	{
+		if (obj == null) return;
+
+		// Go into child groups (stage props, characters, prisoners).
+		var members:Dynamic = null;
+		try { members = Reflect.getProperty(obj, 'members'); } catch (e:Dynamic) {}
+		if (members == null)
+		{
+			try
+			{
+				var group:Dynamic = Reflect.getProperty(obj, 'group');
+				if (group != null) members = Reflect.getProperty(group, 'members');
+			}
+			catch (e:Dynamic) {}
+		}
+
+		try
+		{
+			if (members != null)
+			{
+				for (i in 0...members.length)
+				{
+					clearShaders(members[i]);
+				}
+			}
+		}
+		catch (e:Dynamic) {}
+
+		try
+		{
+			var sh:Dynamic = Reflect.getProperty(obj, 'shader');
+			if (sh == null) return;
+			if (!isModShader(sh)) return;
+			Reflect.setField(obj, 'shader', null);
+		}
+		catch (e:Dynamic) {}
+	}
+
+	// Matches DropShadowShader and AdjustColorShader only.
+	function isModShader(sh:Dynamic):Bool
+	{
+		if (sh == null) return false;
+		try
+		{
+			if (Reflect.hasField(sh, 'attachedSprite')) return true;
+		}
+		catch (e:Dynamic) {}
+		try
+		{
+			if (Reflect.hasField(sh, 'brightness')) return true;
+		}
+		catch (e:Dynamic) {}
+		try
+		{
+			if (Reflect.hasField(sh, 'contrast')) return true;
+		}
+		catch (e:Dynamic) {}
+		return false;
+	}
+}
