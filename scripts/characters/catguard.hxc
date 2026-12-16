@@ -4,6 +4,7 @@ import funkin.play.character.MultiSparrowCharacter;
 import funkin.play.character.CharacterType;
 import funkin.play.PlayState;
 import funkin.graphics.shaders.AdjustColorShader;
+import flixel.FlxG;
 
 using StringTools;
 
@@ -17,11 +18,19 @@ class CatguardCharacter extends AnimateAtlasCharacter
     override public function onCreate()
     {
         super.onCreate();
-    	var adjustColor = new AdjustColorShader();
-		adjustColor.brightness = -7;
-		adjustColor.contrast = -14;
-		adjustColor.saturation = -6;
-		adjustColor.hue = -3;
-		this.shader = adjustColor;
+
+        // Custom shaders are off on phones to avoid crashes and lag.
+        if (FlxG.onMobile) return;
+
+        try
+        {
+            var adjustColor = new AdjustColorShader();
+            adjustColor.brightness = -7;
+            adjustColor.contrast = -14;
+            adjustColor.saturation = -6;
+            adjustColor.hue = -3;
+            this.shader = adjustColor;
+        }
+        catch (e:Dynamic) {}
     }
 }
