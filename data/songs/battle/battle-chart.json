@@ -10,25 +10,12 @@
    "t": 0,
    "e": "FocusCamera",
    "v": {
-    "char": 1
+    "char": 0
    },
    "_layer": "Generated"
   },
   {
    "t": 2526.31578947368,
-   "e": "FocusCamera",
-   "v": {
-    "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
-    "x": 0,
-    "y": 0
-   },
-   "_layer": "Generated"
-  },
-  {
-   "t": 5052.63157894737,
    "e": "FocusCamera",
    "v": {
     "char": 1,
@@ -41,10 +28,23 @@
    "_layer": "Generated"
   },
   {
-   "t": 7578.94736842105,
+   "t": 5052.63157894737,
    "e": "FocusCamera",
    "v": {
     "char": 0,
+    "duration": 4,
+    "ease": "CLASSIC",
+    "easeDir": "In",
+    "x": 0,
+    "y": 0
+   },
+   "_layer": "Generated"
+  },
+  {
+   "t": 7578.94736842105,
+   "e": "FocusCamera",
+   "v": {
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -70,7 +70,7 @@
    "t": 9315.78947368421,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 5,
     "ease": "circ",
     "easeDir": "In",
@@ -83,7 +83,7 @@
    "t": 10105.2631578947,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -109,7 +109,7 @@
    "t": 13894.7368421053,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 8,
     "ease": "circ",
     "x": -150
@@ -133,7 +133,7 @@
    "t": 15157.8947368421,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 3,
     "ease": "circ",
     "easeDir": "Out",
@@ -171,7 +171,7 @@
    "t": 18789.4736842105,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 9,
     "ease": "circ",
     "x": 120
@@ -195,7 +195,7 @@
    "t": 20210.5263157895,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 2,
     "ease": "circ",
     "easeDir": "Out",
@@ -221,7 +221,7 @@
    "t": 21789.4736842105,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 6,
     "ease": "quart",
     "easeDir": "In",
@@ -260,7 +260,7 @@
    "t": 22736.8421052632,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 2,
     "ease": "circ",
     "easeDir": "Out",
@@ -375,7 +375,7 @@
    "t": 29210.5263157895,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 7,
     "ease": "circ",
     "easeDir": "In",
@@ -401,7 +401,7 @@
    "t": 30315.7894736842,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -427,7 +427,7 @@
    "t": 32052.6315789474,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 5,
     "ease": "circ",
     "easeDir": "In",
@@ -440,7 +440,7 @@
    "t": 32842.1052631579,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -543,7 +543,7 @@
    "t": 40421.0526315789,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -608,7 +608,7 @@
    "t": 48947.3684210526,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 10,
     "ease": "circ",
     "easeDir": "In",
@@ -634,7 +634,7 @@
    "t": 50526.3157894737,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -711,7 +711,7 @@
    "t": 58105.2631578947,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 16,
     "ease": "circ",
     "x": 150
@@ -760,7 +760,7 @@
    "t": 60631.5789473684,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 3,
     "ease": "circ",
     "easeDir": "Out",
@@ -823,7 +823,7 @@
    "t": 67263.1578947368,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 22,
     "ease": "circ",
     "easeDir": "In",
@@ -849,7 +849,7 @@
    "t": 70736.8421052632,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out"
@@ -975,7 +975,7 @@
    "t": 79421.0526315789,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 9,
     "ease": "circ",
     "easeDir": "In",
@@ -1000,7 +1000,7 @@
    "t": 80842.1052631579,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -1026,7 +1026,7 @@
    "t": 82263.1578947368,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -1039,7 +1039,7 @@
    "t": 83368.4210526316,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -1052,7 +1052,7 @@
    "t": 84789.4736842105,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -1065,7 +1065,7 @@
    "t": 85894.7368421053,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -1078,7 +1078,7 @@
    "t": 87315.7894736842,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -1167,7 +1167,7 @@
    "t": 92684.2105263158,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 5,
     "ease": "quart",
     "easeDir": "In",
@@ -1206,7 +1206,7 @@
    "t": 93473.6842105263,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -1308,7 +1308,7 @@
    "t": 100105.263157895,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 6,
     "ease": "circ",
     "easeDir": "In",
@@ -1347,7 +1347,7 @@
    "t": 101052.631578947,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -1360,7 +1360,7 @@
    "t": 102789.473684211,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 5,
     "ease": "circ",
     "easeDir": "In",
@@ -1373,7 +1373,7 @@
    "t": 103578.947368421,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -1487,7 +1487,7 @@
    "t": 109894.736842105,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 8,
     "ease": "circ",
     "easeDir": "In",
@@ -1526,7 +1526,7 @@
    "t": 111157.894736842,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -1552,7 +1552,7 @@
    "t": 115105.263157895,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 7,
     "ease": "circ",
     "x": -120
@@ -1588,7 +1588,7 @@
    "t": 116210.526315789,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -1627,7 +1627,7 @@
    "t": 119842.105263158,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 9,
     "ease": "circ",
     "x": 120
@@ -1651,7 +1651,7 @@
    "t": 121263.157894737,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -1690,7 +1690,7 @@
    "t": 125210.526315789,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 7,
     "ease": "circ",
     "x": -120
@@ -1726,7 +1726,7 @@
    "t": 126315.789473683,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "circ",
     "easeDir": "Out",
@@ -9020,7 +9020,7 @@
  "_editor": {
   "eventLayers": [],
   "comments": [],
-  "subBeatSnaps": {  }
+  "subBeatSnaps": {}
  },
  "generatedBy": "Friday Night Funkin' - v0.8.7"
 }
