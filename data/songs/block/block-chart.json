@@ -47,7 +47,7 @@
    "t": 2250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "INSTANT"
    },
@@ -82,7 +82,7 @@
    "t": 6250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC"
    },
@@ -118,7 +118,7 @@
    "t": 10250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -169,7 +169,7 @@
    "t": 13500,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 6,
     "ease": "circ",
     "easeDir": "In",
@@ -182,7 +182,7 @@
    "t": 14250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 6,
     "ease": "quart",
     "easeDir": "Out",
@@ -233,7 +233,7 @@
    "t": 17750,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "quart",
     "easeDir": "In",
@@ -259,7 +259,7 @@
    "t": 18250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 5,
     "ease": "circ",
     "easeDir": "Out"
@@ -270,7 +270,7 @@
    "t": 20250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4
    },
    "_layer": "Generated"
@@ -305,7 +305,7 @@
    "t": 22500,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -330,7 +330,7 @@
    "t": 26500,
    "e": "FocusCamera",
    "v": {
-    "char": 1
+    "char": 0
    },
    "_layer": "Generated"
   },
@@ -362,7 +362,7 @@
    "t": 30500,
    "e": "FocusCamera",
    "v": {
-    "char": 0
+    "char": 1
    },
    "_layer": "Generated"
   },
@@ -396,7 +396,7 @@
    "t": 34500,
    "e": "FocusCamera",
    "v": {
-    "char": 1
+    "char": 0
    },
    "_layer": "Generated"
   },
@@ -430,7 +430,7 @@
    "t": 38500,
    "e": "FocusCamera",
    "v": {
-    "char": 0
+    "char": 1
    },
    "_layer": "Generated"
   },
@@ -438,7 +438,7 @@
    "t": 42250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -463,7 +463,7 @@
    "t": 46250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -476,7 +476,7 @@
    "t": 50500,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -501,7 +501,7 @@
    "t": 55500,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -540,7 +540,7 @@
    "t": 59500,
    "e": "FocusCamera",
    "v": {
-    "char": 1
+    "char": 0
    },
    "_layer": "Generated"
   },
@@ -574,7 +574,7 @@
    "t": 62250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "INSTANT"
    },
@@ -622,7 +622,7 @@
    "t": 66250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC"
    },
@@ -670,7 +670,7 @@
    "t": 70250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -721,7 +721,7 @@
    "t": 73500,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 6,
     "ease": "circ",
     "easeDir": "In",
@@ -734,7 +734,7 @@
    "t": 74250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 6,
     "ease": "quart",
     "easeDir": "Out",
@@ -859,7 +859,7 @@
    "t": 82250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "CLASSIC"
    },
@@ -907,7 +907,7 @@
    "t": 86250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "CLASSIC",
     "easeDir": "In",
@@ -946,7 +946,7 @@
    "t": 89500,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 6,
     "ease": "circ",
     "easeDir": "In",
@@ -972,7 +972,7 @@
    "t": 90250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 4,
     "ease": "quart",
     "easeDir": "Out",
@@ -999,7 +999,7 @@
    "t": 92000,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 2,
     "ease": "smoothStep",
     "easeDir": "In",
@@ -1011,7 +1011,7 @@
    "t": 92250,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 4,
     "ease": "INSTANT",
     "easeDir": "In",
@@ -1038,7 +1038,7 @@
    "t": 92265.3609397882,
    "e": "FocusCamera",
    "v": {
-    "char": 0,
+    "char": 1,
     "duration": 7.877,
     "ease": "circ",
     "easeDir": "Out",
@@ -1062,7 +1062,7 @@
    "t": 93500,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 6,
     "ease": "circ",
     "easeDir": "In",
@@ -1074,7 +1074,7 @@
    "t": 94250,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 2,
     "ease": "INSTANT",
     "easeDir": "In",
@@ -1087,7 +1087,7 @@
    "t": 94265.3609397882,
    "e": "FocusCamera",
    "v": {
-    "char": 1,
+    "char": 0,
     "duration": 7.877,
     "ease": "circ",
     "easeDir": "Out",
